@@ -1,0 +1,19 @@
+# Build output
+/dist/
+target/
+/src-tauri/gen/schemas/
+
+# Local data: archives, profiles and results of the tools
+*.db
+*.db-shm
+*.db-wal
+/local/
+*.zip
+.env
+
+# Editors and system
+.vscode/
+.idea/
+*.log
+Thumbs.db
+.DS_Store

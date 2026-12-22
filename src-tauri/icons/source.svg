@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- GlassBet: a ball, half football and half basketball. The cut follows the slant of the halfway line in the app. -->
+  <defs>
+    <clipPath id="ball"><circle r="500"/></clipPath>
+    <mask id="foot" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1024" height="1024">
+      <path d="M-512 -512H-24V512H-512Z" fill="#fff"/>
+      <path d="M-115 0L485 0M-208.3 128.4L-312.5 719.3M-359.2 79.4L-915.5 304.1M-359.2 -79.4L-915.5 -304.1M-208.3 -128.4L-312.5 -719.3" stroke="#000" stroke-width="40"/>
+      <path d="M-115 0L-208.3 128.4L-359.2 79.4L-359.2 -79.4L-208.3 -128.4Z" stroke="#000" stroke-width="16" stroke-linejoin="round"/>
+    </mask>
+    <mask id="hoop" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1024" height="1024">
+      <path d="M24 -512H512V512H24Z" fill="#fff"/>
+      <g fill="none" stroke="#000" stroke-width="40"><path d="M0 0H512"/><circle cx="620" r="400"/></g>
+    </mask>
+  </defs>
+  <g transform="translate(512 512) rotate(-16)" clip-path="url(#ball)">
+    <path d="M-512 -512H512V512H-512Z" fill="#17925a" mask="url(#foot)"/>
+    <path d="M-512 -512H512V512H-512Z" fill="#e5742a" mask="url(#hoop)"/>
+  </g>
+</svg>

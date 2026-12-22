@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>GlassBet</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="i18n.js" defer></script>
+  <script src="i18n/en.js" defer></script>
+  <script src="i18n/it.js" defer></script>
+  <script src="i18n/es.js" defer></script>
+  <script src="i18n/fr.js" defer></script>
+  <script src="i18n/de.js" defer></script>
+  <script src="i18n/pt.js" defer></script>
+  <script src="icons.js" defer></script>
+  <script src="base.js" defer></script>
+  <script src="glass.js" defer></script>
+  <script src="markets.js" defer></script>
+  <script src="outrights.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<!-- Texts: data-i18n (contents), data-i18n-title (tooltip) → keys of ui/i18n. Icons: data-ic → icons.js.
+     .lg = liquid glass: only for the controls that lie above the contents, never for data. -->
+<body class="preload v-matches" data-sport="football">
+  <!-- Field of the chosen sport, drawn by glass.js -->
+  <div id="field" class="field" aria-hidden="true"></div>
+
+  <!-- Matches: list on the left, analysis on the right -->
+  <main id="view-matches" class="view on">
+    <aside class="sidebar lg">
+      <div class="sb-head">
+        <div class="sb-row">
+          <div class="seg" data-sports></div>
+          <button class="pick" id="leagueBtn" data-i18n-title="title.league"></button>
+        </div>
+        <div class="seg fill" id="range">
+          <button data-range="today" data-i18n="range.today"></button>
+          <button data-range="3" data-i18n="range.3"></button>
+          <button data-range="7" data-i18n="range.7"></button>
+          <button data-range="past" data-i18n="range.past"></button>
+        </div>
+      </div>
+      <div class="list" id="fixtureList"></div>
+    </aside>
+
+    <section class="scroller" id="detail">
+      <div class="col">
+        <div id="head"></div>
+        <nav class="seg sec-tabs lg" id="secTabs" hidden><div class="sec-scroll"></div></nav>
+        <div id="secBody"></div>
+      </div>
+    </section>
+  </main>
+
+  <main id="view-outrights" class="view">
+    <div class="scroller"><div class="col">
+      <div class="page-head lg">
+        <h1 data-i18n="out.title"></h1>
+        <div class="seg" data-sports></div>
+        <button class="pick" id="outLeague" data-i18n-title="title.league"></button>
+        <div class="seg" id="outOrder">
+          <button data-order="now" data-i18n="out.order.now"></button>
+          <button data-order="end" data-i18n="out.order.end"></button>
+        </div>
+      </div>
+      <div id="outBody"></div>
+    </div></div>
+  </main>
+
+  <main id="view-backtest" class="view">
+    <div class="scroller"><div class="col">
+      <div class="page-head lg">
+        <h1 data-i18n="bt.title"></h1>
+        <div class="seg" data-sports></div>
+        <button class="pick" id="btLeague" data-i18n-title="title.league"></button>
+        <div class="seg" id="btDays">
+          <button data-days="180" data-i18n="bt.6m"></button>
+          <button data-days="400" class="on" data-i18n="bt.1s"></button>
+          <button data-days="800" data-i18n="bt.2s"></button>
+        </div>
+      </div>
+      <div id="btBody"></div>
+    </div></div>
+  </main>
+
+  <main id="view-data" class="view">
+    <div class="scroller"><div class="col">
+      <div class="page-head still">
+        <h1 data-i18n="data.title"></h1>
+        <button id="syncNow" class="btn"><i data-ic="refresh-cw"></i><span data-i18n="data.syncNow"></span></button>
+      </div>
+      <div id="dataBody"></div>
+    </div></div>
+  </main>
+
+  <!-- First start: which leagues to follow. Behind, a football pitch and a parquet floor share the window. -->
+  <main id="view-setup" class="view">
+    <div class="scroller">
+      <section class="panel setup-sheet">
+        <h1 data-i18n="setup.title"></h1>
+        <p data-i18n="setup.text"></p>
+        <div id="setupBody"></div>
+        <div class="setup-end">
+          <p><b id="setupCount"></b><small data-i18n="setup.note"></small></p>
+          <button id="setupStart" class="btn main" data-i18n="setup.start"></button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Contents fade into the field before they pass under the bar. An element of its own: a mask on the scrolling container
+       would take the background away from the glass inside it. -->
+  <div class="edge" aria-hidden="true"><div class="field"></div></div>
+
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="brand" data-tauri-drag-region>
+      <img src="icon.png" alt="">
+      <strong>GlassBet</strong>
+    </div>
+    <div class="spacer" data-tauri-drag-region></div>
+    <nav class="seg lg" id="nav">
+      <button data-view="matches" class="on" data-i18n="nav.matches"></button>
+      <button data-view="outrights" data-i18n="nav.outrights"></button>
+      <button data-view="backtest" data-i18n="nav.backtest"></button>
+      <button data-view="data" data-i18n="nav.data"></button>
+    </nav>
+    <button id="syncPill" class="sync lg"><span id="syncIcon"></span><span id="syncText"></span></button>
+    <div class="tools lg">
+      <button id="slipBtn" data-i18n-title="title.slip"><i data-ic="receipt-text"></i><span id="slipCount"></span></button>
+      <button id="langBtn" data-i18n-title="title.lang"><span id="langCode"></span></button>
+      <button id="themeBtn"></button>
+    </div>
+    <div class="win">
+      <button id="winMin" data-i18n-title="title.min"><i data-ic="minus"></i></button>
+      <button id="winMax" data-i18n-title="title.max"><i data-ic="square"></i></button>
+      <button id="winClose" class="close" data-i18n-title="title.close"><i data-ic="x"></i></button>
+    </div>
+  </header>
+
+  <!-- Slip: next to the contents when there is room, otherwise above them -->
+  <aside id="slip" class="slip lg" hidden>
+    <div class="slip-head">
+      <h2 data-i18n="slip.title"></h2>
+      <button id="slipClear" class="ib" data-i18n-title="slip.clear"><i data-ic="trash-2"></i></button>
+      <button id="slipClose" class="ib" data-i18n-title="slip.close"><i data-ic="x"></i></button>
+    </div>
+    <div id="slipBody" class="slip-body"></div>
+  </aside>
+
+  <!-- Confirmation before the archive is emptied -->
+  <dialog id="clearDlg" class="dlg lg" closedby="any" aria-labelledby="clearTitle">
+    <h2 id="clearTitle" data-i18n="clear.title"></h2>
+    <p id="clearText"></p>
+    <p data-i18n="clear.keep"></p>
+    <div class="dlg-end">
+      <button id="clearNo" class="btn" data-i18n="clear.no"></button>
+      <button id="clearYes" class="btn danger" data-i18n="clear.yes"></button>
+    </div>
+  </dialog>
+
+  <!-- Odds pop-up (markets.js), menu, tooltip, notice -->
+  <div id="pop" class="pop lg" role="dialog" hidden></div>
+  <div id="menu" class="menu lg" role="menu" hidden></div>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <div id="toast" class="toast lg" role="status"></div>
+</body>
+</html>
